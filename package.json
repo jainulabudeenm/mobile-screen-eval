@@ -1,7 +1,7 @@
 {
   "name": "mobile-screen-eval",
   "version": "1.0.1",
-  "description": "Install a rigorous three-layer mobile UX evaluation skill for Claude — Nielsen's 10, WCAG 2.1 AA, and mobile platform accessibility (iOS HIG + Material Design).",
+  "description": "Install a rigorous three-layer mobile UX evaluation skill for Claude \u2014 Nielsen's 10, WCAG 2.1 AA, and mobile platform accessibility (iOS HIG + Material Design).",
   "keywords": [
     "ux",
     "accessibility",
@@ -21,7 +21,7 @@
   },
   "files": [
     "bin/",
-    "skills/",
+    "skills/mobile-screen-eval.skill",
     "README.md"
   ],
   "engines": {

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "mobile-screen-eval",
+  "description": "A three-layer UX evaluation skill for mobile screens.",
+  "owner": {
+    "name": "Zain",
+    "url": "https://github.com/jainulabudeenm"
+  },
+  "plugins": [
+    {
+      "name": "mobile-screen-eval",
+      "description": "Audits a mobile screen against Nielsen's 10 heuristics, WCAG 2.1 AA, and iOS HIG plus Material guidelines.",
+      "source": "./",
+      "category": "design"
+    }
+  ]
+}
