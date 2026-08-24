@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Release gate. Two checks:
 #   1. No personal data in text that ships as skill behavior.
-#   2. No em dashes in prose written under the published-prose rule (see below).
+#   2. No em dashes in any markdown, per the project's published-prose rule.
+#   3. Every SKILL.md frontmatter still parses as YAML.
 # Usage: check-leaks.sh [root]   (default: the repo containing this script)
 set -uo pipefail
 
@@ -17,16 +18,8 @@ scoped_files() {
   return 0
 }
 
-# The em dash rule applies at generation time, so it governs prose written now.
-# skills/mobile-screen-eval/ is excluded: it shipped in May 2026, predates the rule,
-# and is published to npm as an immutable tarball. Stripping em dashes there would
-# fork the repo from npm 1.0.1 and force an unrequested release.
-# Upgrade path: strip them as part of the next real version bump, then drop this
-# -not -path clause so the whole tree is covered again.
 all_markdown() {
-  find "$ROOT" -name '*.md' -type f \
-    -not -path '*/.git/*' \
-    -not -path '*/skills/mobile-screen-eval/*' 2>/dev/null
+  find "$ROOT" -name '*.md' -type f -not -path '*/.git/*' 2>/dev/null
   return 0
 }
 
@@ -54,6 +47,20 @@ while IFS= read -r f; do
     status=1
   fi
 done < <(all_markdown)
+
+# A plain YAML scalar cannot contain ": ", so a colon in an unquoted description
+# silently breaks skill loading. Caught exactly that during the em dash strip.
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  desc="$(sed -n '/^---$/,/^---$/p' "$f" | grep '^description:' || true)"
+  case "${desc#description:}" in
+    *": "*)
+      echo "FRONTMATTER  $f"
+      echo "        description contains ': ', which is invalid in an unquoted YAML scalar"
+      status=1
+      ;;
+  esac
+done < <(find "$ROOT/skills" -name 'SKILL.md' -type f 2>/dev/null)
 
 [ "$status" -eq 0 ] && echo "check-leaks: clean"
 exit "$status"

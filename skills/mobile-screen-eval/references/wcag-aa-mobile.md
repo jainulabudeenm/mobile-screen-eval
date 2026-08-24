@@ -1,14 +1,14 @@
-# Accessibility Checklist — WCAG 2.1 AA + Mobile Platform
+# Accessibility Checklist: WCAG 2.1 AA + Mobile Platform
 
 Two sections: WCAG 2.1 AA (universal standard) and Mobile Platform Accessibility (iOS HIG + Material Design). Run both on every screen.
 
 ---
 
-# Part 1 — WCAG 2.1 AA
+# Part 1: WCAG 2.1 AA
 
 ## Why WCAG 2.1 AA
 
-WCAG 2.1 is the international accessibility standard published by the W3C. Version 2.1 (2018) added mobile-specific criteria not present in 2.0. Level AA is the working standard — the floor for legal compliance in most jurisdictions and the target for professional mobile development.
+WCAG 2.1 is the international accessibility standard published by the W3C. Version 2.1 (2018) added mobile-specific criteria not present in 2.0. Level AA is the working standard, the floor for legal compliance in most jurisdictions and the target for professional mobile development.
 
 Organised under four principles: Perceivable, Operable, Understandable, Robust.
 
@@ -24,23 +24,23 @@ Organised under four principles: Perceivable, Operable, Understandable, Robust.
 ### 1.3 Adaptable
 - Screen reader reading order matches visual reading order
 - Form fields are programmatically associated with their labels
-- Headings are declared as headings — not just styled text
+- Headings are declared as headings, not just styled text
 - Content works in both portrait and landscape unless a specific orientation is essential
 
 ### 1.4 Distinguishable
 
-**Colour contrast — text:**
+**Text colour contrast:**
 - Body text: minimum 4.5:1 contrast ratio against background
 - Large text (18pt regular or 14pt bold and above): minimum 3:1
 - Text over images: contrast must hold at every point the text overlaps the image
 
-**Colour contrast — non-text:**
+**Non-text colour contrast:**
 - UI component borders, icons, and graphical elements: minimum 3:1 against adjacent colours
 - Focus indicators: minimum 3:1
 
 **Colour not the only signal:**
 - Any information conveyed by colour must also be conveyed by text, icon, or pattern
-- Error states, status indicators, required fields — none can rely on colour alone
+- Error states, status indicators and required fields: none can rely on colour alone
 
 **Resizing:**
 - Text remains readable and functional at 200% zoom
@@ -57,11 +57,11 @@ Organised under four principles: Perceivable, Operable, Understandable, Robust.
 ### 2.4 Navigable
 - Every screen has a clear, descriptive title
 - Focus order follows a logical sequence
-- Focus indicator is visible — not hidden by `outline: none` without a replacement
+- Focus indicator is visible, not hidden by `outline: none` without a replacement
 - Link and button purpose is clear from label alone, not just from surrounding context
 
 ### 2.5 Input modalities
-- **Tap target size: minimum 44×44 dp/pt** (WCAG 2.5.5). This is a hard floor — not a target.
+- **Tap target size: minimum 44×44 dp/pt** (WCAG 2.5.5). This is a hard floor, not a target.
 - Gesture-only interactions have a non-gesture alternative (e.g. swipe-to-delete also has a tap-delete option)
 - Destructive actions require confirmation or are reversible
 - Visible label text matches or is included in the accessible name (no "Click here" labels)
@@ -82,7 +82,7 @@ Organised under four principles: Perceivable, Operable, Understandable, Robust.
 - Components that do the same thing look and behave the same way everywhere
 
 ### 3.3 Input assistance
-- Errors are identified in text — not only by colour or icon
+- Errors are identified in text, not only by colour or icon
 - Labels or instructions are provided before input is required
 - When possible, suggest a correction (e.g. "Phone number must be 10 digits")
 - Reversible, checkable, or confirmable for legal or financial operations
@@ -98,7 +98,7 @@ Organised under four principles: Perceivable, Operable, Understandable, Robust.
 
 ---
 
-# Part 2 — Mobile Platform Accessibility
+# Part 2: Mobile Platform Accessibility
 
 Even a screen that passes WCAG can still fail real users on mobile. These platform-specific checks go beyond the standard.
 
@@ -131,14 +131,14 @@ High-risk placements for small targets:
 
 ---
 
-## Screen reader — VoiceOver (iOS) and TalkBack (Android)
+## Screen reader: VoiceOver (iOS) and TalkBack (Android)
 
 - Every interactive element has an accessible label
 - Custom components declare their role: button, toggle, slider, tab
 - Decorative elements are hidden from screen readers
 - Reading order matches the visual order
 - State changes are announced: loading, complete, error, selected, expanded
-- Grouped content is grouped accessibly — a card should be announced as one unit, not element by element
+- Grouped content is grouped accessibly: a card should be announced as one unit, not element by element
 - After a modal or sheet opens, focus moves to it; after it closes, focus returns to the trigger
 
 ---
@@ -156,7 +156,7 @@ High-risk placements for small targets:
 
 - The screen works correctly in both light and dark mode if the app supports both
 - System high-contrast mode is respected where applicable
-- No information is communicated by colour alone — already covered by WCAG 1.4.1 but worth explicit testing on-device
+- No information is communicated by colour alone, already covered by WCAG 1.4.1 but worth explicit testing on-device
 
 ---
 
@@ -165,7 +165,7 @@ High-risk placements for small targets:
 - Correct input type for every field: numeric keyboard for phone numbers and OTPs, email keyboard for email addresses, URL keyboard for web addresses
 - Autofill attributes set correctly: username, password, one-time-code, phone, email
 - Forms can be submitted via the keyboard return key where sensible
-- Error states preserve valid input — don't clear the field on error
+- Error states preserve valid input: don't clear the field on error
 
 ---
 
@@ -178,7 +178,7 @@ High-risk placements for small targets:
 
 ## Offline and degraded states
 
-- Offline state is communicated explicitly — never silently fails
+- Offline state is communicated explicitly, never silently fails
 - Cached or stale content is marked as such
 - Actions queue and sync when connectivity returns, rather than silently dropping
 
@@ -189,7 +189,7 @@ High-risk placements for small targets:
 **iOS:**
 - Left-edge swipe-back gesture works throughout the app
 - System share sheet used for sharing actions
-- Tab bar uses native iOS patterns — no custom replacements that lose a11y semantics
+- Tab bar uses native iOS patterns, no custom replacements that lose a11y semantics
 
 **Android:**
 - Hardware and gesture back button works predictably throughout the app
@@ -198,17 +198,17 @@ High-risk placements for small targets:
 
 ---
 
-# Common failure patterns — check these first
+# Common failure patterns: check these first
 
 These are the most frequent mobile accessibility failures in production:
 
-1. Tap targets below 44dp — especially icon-only buttons and inline controls
-2. Gray text on white background below 4.5:1 contrast — the single most common WCAG failure
-3. Icons without accessible labels — especially toolbar icons and FABs
-4. Form fields with placeholder text as the only label — placeholder disappears on focus
+1. Tap targets below 44dp, especially icon-only buttons and inline controls
+2. Gray text on white background below 4.5:1 contrast, the single most common WCAG failure
+3. Icons without accessible labels, especially toolbar icons and FABs
+4. Form fields with placeholder text as the only label: the placeholder disappears on focus
 5. Toast and snackbar messages not announced by screen reader
-6. Custom controls that don't announce their state — toggles read as "button" instead of "switch, on"
-7. Colour-only status indicators — red/green without accompanying text or icon
+6. Custom controls that don't announce their state: toggles read as "button" instead of "switch, on"
+7. Colour-only status indicators, red/green without accompanying text or icon
 8. Modals that trap focus and don't restore it on dismiss
 9. Focus indicator removed for aesthetic reasons with nothing replacing it
-10. No handling of the largest accessibility text size — layouts break or text clips
+10. No handling of the largest accessibility text size: layouts break or text clips

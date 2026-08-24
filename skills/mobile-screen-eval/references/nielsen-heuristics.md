@@ -1,10 +1,10 @@
-# Nielsen's 10 Usability Heuristics — Mobile Lens
+# Nielsen's 10 Usability Heuristics: Mobile Lens
 
 Each heuristic includes: what it means, what violations look like on mobile specifically, and concrete red flags to look for.
 
 ---
 
-## H1 — Visibility of system status
+## H1: Visibility of system status
 
 Keep users informed about what is going on, through appropriate feedback within reasonable time.
 
@@ -12,7 +12,7 @@ Keep users informed about what is going on, through appropriate feedback within 
 
 **Red flags:**
 - No loading indicator during network calls
-- Submit button doesn't disable after tap — double-submission risk
+- Submit button doesn't disable after tap, double-submission risk
 - Action confirmed with no visible state change
 - Background processes (syncing, uploading) with no progress indicator
 - Status changes that take 2+ seconds with no interim feedback
@@ -21,11 +21,11 @@ Keep users informed about what is going on, through appropriate feedback within 
 
 ---
 
-## H2 — Match between system and the real world
+## H2: Match between system and the real world
 
 Speak the users' language. Use words, phrases, and concepts familiar to them, not system or engineering terminology.
 
-**What it means on mobile:** Vocabulary, icons, and metaphors should match how users naturally think about the task — not how the backend categorises it.
+**What it means on mobile:** Vocabulary, icons, and metaphors should match how users naturally think about the task, not how the backend categorises it.
 
 **Red flags:**
 - Tech jargon in user-facing strings ("sync failed", "null value", "HTTP 403")
@@ -34,15 +34,15 @@ Speak the users' language. Use words, phrases, and concepts familiar to them, no
 - Date/time formats not matching the user's locale
 - Abbreviations that aren't universally understood
 
-**One-line definition for reports:** *The app should speak the user's language — words, icons, and concepts they already know.*
+**One-line definition for reports:** *The app should speak the user's language: words, icons, and concepts they already know.*
 
 ---
 
-## H3 — User control and freedom
+## H3: User control and freedom
 
 Users need a clearly marked emergency exit to leave unwanted states without going through an extended dialogue.
 
-**What it means on mobile:** Accidental taps happen constantly — small targets, moving environments, interruptions. Recovery must be immediate and obvious.
+**What it means on mobile:** Accidental taps happen constantly: small targets, moving environments, interruptions. Recovery must be immediate and obvious.
 
 **Red flags:**
 - No back button or unclear back navigation behaviour
@@ -56,7 +56,7 @@ Users need a clearly marked emergency exit to leave unwanted states without goin
 
 ---
 
-## H4 — Consistency and standards
+## H4: Consistency and standards
 
 Follow platform conventions. Don't make users wonder whether different words, situations, or actions mean the same thing.
 
@@ -74,7 +74,7 @@ Follow platform conventions. Don't make users wonder whether different words, si
 
 ---
 
-## H5 — Error prevention
+## H5: Error prevention
 
 Good error messages are important, but the best designs prevent problems from occurring in the first place.
 
@@ -88,11 +88,11 @@ Good error messages are important, but the best designs prevent problems from oc
 - Required fields not indicated until after submission attempt
 - No offline protection for actions that require connectivity
 
-**One-line definition for reports:** *The best defence is not letting errors happen — constraints, confirmations, and clear affordances.*
+**One-line definition for reports:** *The best defence is not letting errors happen: constraints, confirmations, and clear affordances.*
 
 ---
 
-## H6 — Recognition rather than recall
+## H6: Recognition rather than recall
 
 Minimise memory load. Make objects, actions, and options visible. Users shouldn't have to remember information from one screen to use another.
 
@@ -106,11 +106,11 @@ Minimise memory load. Make objects, actions, and options visible. Users shouldn'
 - Search results with no indication of what was searched
 - "Previous selections" not shown when returning to a flow
 
-**One-line definition for reports:** *The app should show users what they need — not make them remember it.*
+**One-line definition for reports:** *The app should show users what they need, not make them remember it.*
 
 ---
 
-## H7 — Flexibility and efficiency of use
+## H7: Flexibility and efficiency of use
 
 Accelerators may speed up expert users. Both novices and experts should be well-served.
 
@@ -128,11 +128,11 @@ Accelerators may speed up expert users. Both novices and experts should be well-
 
 ---
 
-## H8 — Aesthetic and minimalist design
+## H8: Aesthetic and minimalist design
 
 Every extra element competes with the elements that matter. Remove what doesn't earn its place.
 
-**What it means on mobile:** Screen real estate is the most constrained it can be. Clutter on a 6-inch screen isn't decoration — it's signal loss.
+**What it means on mobile:** Screen real estate is the most constrained it can be. Clutter on a 6-inch screen isn't decoration. It's signal loss.
 
 **Red flags:**
 - Multiple competing primary CTAs on the same screen
@@ -146,17 +146,17 @@ Every extra element competes with the elements that matter. Remove what doesn't 
 
 ---
 
-## H9 — Help users recognise, diagnose, and recover from errors
+## H9: Help users recognise, diagnose, and recover from errors
 
 Error messages should be expressed in plain language, precisely indicate the problem, and constructively suggest a solution.
 
-**What it means on mobile:** A user hitting an error is already frustrated. The message must be instantly understandable and tell them what to do next — not describe what the system did.
+**What it means on mobile:** A user hitting an error is already frustrated. The message must be instantly understandable and tell them what to do next, not describe what the system did.
 
 **Red flags:**
 - Error codes shown to users ("Error 4012", "500 Internal Server Error")
 - Generic messages with no specifics ("Something went wrong, try again")
 - Error messages that state the problem but not the solution
-- No recovery action offered — just an "OK" button
+- No recovery action offered, just an "OK" button
 - Technical language in error copy (server, API, timeout, database)
 - Errors that blame the user without clear guidance ("Invalid input")
 - Error states not localised to the user's language
@@ -165,7 +165,7 @@ Error messages should be expressed in plain language, precisely indicate the pro
 
 ---
 
-## H10 — Help and documentation
+## H10: Help and documentation
 
 Even the best systems sometimes need documentation. When help is needed, it should be easy to find and focused on the user's task.
 
@@ -179,4 +179,4 @@ Even the best systems sometimes need documentation. When help is needed, it shou
 - No visible path to human support when self-service fails
 - Help content not localised
 
-**One-line definition for reports:** *Help should appear where users need it, in the language they use — not in a manual they'll never read.*
+**One-line definition for reports:** *Help should appear where users need it, in the language they use, not in a manual they'll never read.*

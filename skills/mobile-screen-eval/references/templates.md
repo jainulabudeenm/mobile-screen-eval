@@ -1,10 +1,10 @@
 # Output Templates
 
-Two templates: per-screen markdown report and batch summary. Use these exactly — consistency across screens is what makes batch output analyzable.
+Two templates: per-screen markdown report and batch summary. Use these exactly. Consistency across screens is what makes batch output analyzable.
 
 ---
 
-# Template 1 — Per-Screen Markdown Report
+# Template 1: Per-Screen Markdown Report
 
 Save as `{screen_id}.md`. One file per screen.
 
@@ -12,7 +12,7 @@ Save as `{screen_id}.md`. One file per screen.
 # Screen Eval: {screen_name}
 
 **Screen ID:** {screen_id}
-**Flow:** {flow name or "unknown — see assumptions"}
+**Flow:** {flow name, or "unknown" with a note in Assumptions}
 **Screen type:** {entry | list | detail | form | confirmation | error | empty state | modal | bottom sheet | other}
 **Platform:** {iOS | Android | Both}
 **Evaluated:** {date}
@@ -23,7 +23,7 @@ Save as `{screen_id}.md`. One file per screen.
 
 {Include only when flow or user goal was inferred. State each inference explicitly.
 State which findings would change if an assumption is wrong.
-If nothing was inferred, write "None — flow context provided."}
+If nothing was inferred, write "None. Flow context provided."}
 
 ---
 
@@ -31,7 +31,7 @@ If nothing was inferred, write "None — flow context provided."}
 
 {2–6 observations of things the screen does well.
 State the pattern, explain why it works in plain language, optionally name the principle.
-Never lead with the principle name — lead with the observation.
+Never lead with the principle name. Lead with the observation.
 
 Example format:
 - The error message names the specific field that failed and tells the user exactly what to fix.
@@ -45,16 +45,16 @@ If nothing stands out, write "No standout positives noted on this screen."}
 
 ### Layer 1: Nielsen's 10 Heuristics
 
-#### [Sev X] H{n} — {heuristic name}: {short issue headline}
+#### [Sev X] H{n} {heuristic name}: {short issue headline}
 *{One-line plain-language definition of this heuristic and why it applies here.}*
 
-**Element:** {exact UI element — name it specifically}
-**Observation:** {plain-language description of what was observed — measurements, copy, colours, proportions}
-**Why it's a problem:** {explicit reasoning — concrete consequence for the user, not abstract description}
-**Recommendation:** {concrete, implementable fix — show what good looks like, not just what bad is}
+**Element:** {exact UI element, named specifically}
+**Observation:** {plain-language description of what was observed: measurements, copy, colours, proportions}
+**Why it's a problem:** {explicit reasoning: the concrete consequence for the user, not an abstract description}
+**Recommendation:** {concrete, implementable fix: show what good looks like, not just what bad is}
 **Effort hint:** {S = hours | M = days | L = weeks}
 **Also touches (only when same element fails another layer):**
-- {Layer name — criterion/heuristic}: {one sentence on how the breach occurs here}
+- {Layer name / criterion / heuristic}: {one sentence on how the breach occurs here}
 
 {Repeat for each finding. If no findings in this layer, write "No findings in this layer."}
 
@@ -92,11 +92,11 @@ If nothing stands out, write "No standout positives noted on this screen."}
 
 Single-line format. Sorted by severity, then by impact × effort within each severity level.
 
-1. [Sev 4] {issue headline} — {recommendation headline}
-2. [Sev 4] {issue headline} — {recommendation headline}
-3. [Sev 3] {issue headline} — {recommendation headline}
-4. [Sev 3] {issue headline} — {recommendation headline}
-5. [Sev 2] {issue headline} — {recommendation headline}
+1. [Sev 4] {issue headline}, {recommendation headline}
+2. [Sev 4] {issue headline}, {recommendation headline}
+3. [Sev 3] {issue headline}, {recommendation headline}
+4. [Sev 3] {issue headline}, {recommendation headline}
+5. [Sev 2] {issue headline}, {recommendation headline}
 {...and so on}
 
 ---
@@ -110,7 +110,7 @@ If nothing is unclear, omit this section.}
 
 ---
 
-# Template 2 — Batch Summary
+# Template 2: Batch Summary
 
 Save as `summary.md` after all screens in a batch are evaluated.
 
@@ -127,10 +127,10 @@ Save as `summary.md` after all screens in a batch are evaluated.
 
 | Severity | Count | % of total |
 |---|---|---|
-| 4 — Catastrophic | {n} | {%} |
-| 3 — Major | {n} | {%} |
-| 2 — Minor | {n} | {%} |
-| 1 — Cosmetic | {n} | {%} |
+| 4, Catastrophic | {n} | {%} |
+| 3, Major | {n} | {%} |
+| 2, Minor | {n} | {%} |
+| 1, Cosmetic | {n} | {%} |
 
 ---
 
@@ -158,7 +158,7 @@ Save as `summary.md` after all screens in a batch are evaluated.
 {3–6 patterns that appear across multiple screens. For each:}
 
 ### {Pattern name}
-- **Appears on:** {N screens — list top 3 by ID}
+- **Appears on:** {N screens, list top 3 by ID}
 - **What it is:** {description}
 - **Why it matters:** {user impact}
 - **Systemic fix:** {one design-system or guideline change that would address it everywhere}
@@ -185,7 +185,7 @@ Top issues ranked by (severity × frequency).
 
 # Batch scale notes
 
-- Write per-screen output immediately after each screen — do not batch at the end
+- Write per-screen output immediately after each screen. Do not batch at the end
 - Zero-pad screen IDs for natural file sorting: `001-home.md`, `002-login.md`
 - For screen variants (same screen, different state), evaluate the primary state fully and note only the deltas for variants
-- If running in Claude Code, append to a master CSV alongside per-screen markdown — one row per finding, columns: screen_id, screen_name, layer, heuristic, element, issue, severity, recommendation, effort
+- If running in Claude Code, append to a master CSV alongside per-screen markdown, one row per finding, columns: screen_id, screen_name, layer, heuristic, element, issue, severity, recommendation, effort
