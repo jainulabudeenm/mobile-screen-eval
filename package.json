@@ -1,6 +1,6 @@
 {
   "name": "mobile-screen-eval",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Install a rigorous three-layer mobile UX evaluation skill for Claude. Nielsen's 10, WCAG 2.1 AA, and mobile platform accessibility (iOS HIG + Material Design).",
   "keywords": [
     "ux",
@@ -14,7 +14,9 @@
     "nielsen",
     "a11y"
   ],
-  "author": "Jainulabudeen M (Zain)",
+  "author": {
+    "name": "Jainulabudeen M (Zain)"
+  },
   "license": "MIT",
   "bin": {
     "mobile-screen-eval": "bin/install.js"
