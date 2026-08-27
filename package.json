@@ -14,9 +14,7 @@
     "nielsen",
     "a11y"
   ],
-  "author": {
-    "name": "Jainulabudeen M (Zain)"
-  },
+  "author": "Jainulabudeen M",
   "license": "MIT",
   "bin": {
     "mobile-screen-eval": "bin/install.js"
