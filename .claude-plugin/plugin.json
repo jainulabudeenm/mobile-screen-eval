@@ -1,6 +1,6 @@
 {
   "name": "mobile-screen-eval",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Audits a mobile screen against Nielsen's 10 heuristics, WCAG 2.1 AA, and iOS HIG plus Material guidelines. Every finding names the element, the criterion it breaks, and an implementable fix, rated on Nielsen's 0-4 severity scale.",
   "author": {
     "name": "Zain",

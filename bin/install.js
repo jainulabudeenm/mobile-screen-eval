@@ -5,48 +5,57 @@ const path = require('path');
 const os = require('os');
 
 const SKILL_NAME = 'mobile-screen-eval';
-const SKILL_FILE = path.join(__dirname, '..', 'skills', `${SKILL_NAME}.skill`);
+const SKILL_DIR = path.join(__dirname, '..', 'skills', SKILL_NAME);
+// Our SKILL.md names its three layers this way. It tells our copy apart from someone else's
+// skill that happens to have the same name.
+const OURS = 'mobile platform accessibility from iOS HIG plus Material Design';
 
 const args = process.argv.slice(2);
 const isProject = args.includes('--project') || args.includes('-p');
+const force = args.includes('--force');
 
 console.log(`\n📦 mobile-screen-eval installer\n`);
 
-// Check skill file exists in package
-if (!fs.existsSync(SKILL_FILE)) {
-  console.error('❌ Skill file not found in package. Try reinstalling.');
+if (!fs.existsSync(path.join(SKILL_DIR, 'SKILL.md'))) {
+  console.error('❌ Skill files not found in package. Try reinstalling.');
   process.exit(1);
 }
 
-// Install targets — Claude Code uses ~/.agents/skills/, Claude.ai uses ~/.claude/skills/
-// Install to both so it works everywhere
-const targets = isProject
-  ? [
-      path.join(process.cwd(), '.agents', 'skills'),
-      path.join(process.cwd(), '.claude', 'skills'),
-    ]
-  : [
-      path.join(os.homedir(), '.agents', 'skills'),
-      path.join(os.homedir(), '.claude', 'skills'),
-    ];
+// Claude Code loads a skill only as a folder with a SKILL.md inside, so this copies the folder.
+// A zipped .skill file in the skills folder is ignored. Nothing at the target is deleted.
+function copyDir(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+    if (entry.isDirectory()) copyDir(from, to);
+    else fs.copyFileSync(from, to);
+  }
+}
+
+// Claude Code reads ~/.claude/skills/. Other agents read ~/.agents/skills/.
+const base = isProject ? process.cwd() : os.homedir();
+const targets = [
+  path.join(base, '.agents', 'skills'),
+  path.join(base, '.claude', 'skills'),
+];
 
 let anySuccess = false;
 
 for (const targetDir of targets) {
-  const targetFile = path.join(targetDir, `${SKILL_NAME}.skill`);
+  const dest = path.join(targetDir, SKILL_NAME);
+  const existing = path.join(dest, 'SKILL.md');
   try {
-    fs.mkdirSync(targetDir, { recursive: true });
-    fs.copyFileSync(SKILL_FILE, targetFile);
-    console.log(`✅ Installed to: ${targetFile}`);
+    if (!force && fs.existsSync(existing) && !fs.readFileSync(existing, 'utf8').includes(OURS)) {
+      console.warn(`⚠️  Skipped: ${dest} holds a different skill called "${SKILL_NAME}". Left it alone.`);
+      console.warn(`   Run again with --force to replace it.`);
+      continue;
+    }
+    copyDir(SKILL_DIR, dest);
+    console.log(`✅ Installed to: ${dest}`);
     anySuccess = true;
   } catch (err) {
-    // Skip silently if source and destination are the same
-    if (err.code === 'EEXIST' || err.message.includes('identical')) {
-      console.log(`✅ Already in place: ${targetFile}`);
-      anySuccess = true;
-    } else {
-      console.warn(`⚠️  Could not install to ${targetDir}: ${err.message}`);
-    }
+    console.warn(`⚠️  Could not install to ${targetDir}: ${err.message}`);
   }
 }
 
